@@ -8,6 +8,7 @@ import { LocalizationProvider } from '@mui/x-date-pickers';
 import { AdapterMoment } from '@mui/x-date-pickers/AdapterMoment';
 import { DatePicker } from '@mui/x-date-pickers/DatePicker';
 import { TimePicker } from '@mui/x-date-pickers/TimePicker';
+import DOMPurify from 'dompurify';
 
 const selectedColor= 'var(--primary)';
 const nonSelectedColor= 'rgba(0,0,0,0.1)';
@@ -38,6 +39,7 @@ const renderItem = (item: FormLayoutComponentChildrenType)=>{
         variant='outlined'
         />
       </>
+      
     case FormControlNames.CHECKBOX:
       return <>
        <div className='m-t-20 p-l-0'>
@@ -162,6 +164,17 @@ const renderItem = (item: FormLayoutComponentChildrenType)=>{
       case FormControlNames.TOGGLE:
         return <>
           <Switch checked={true} />
+        </>
+
+      case FormControlNames.HTMLBLOCK:
+        return <>
+          <div className="form-item html-block">
+            <div
+              dangerouslySetInnerHTML={{
+                __html: DOMPurify.sanitize((item as any).htmlContent || '<p>Enter your HTML content here</p>')
+              }}
+            />
+          </div>
         </>
 
       case FormControlNames.CHECKLIST:

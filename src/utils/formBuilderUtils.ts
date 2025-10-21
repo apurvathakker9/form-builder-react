@@ -17,6 +17,8 @@ export const FormControlNames = {
   MULTICHOICES: "multi-choices",
   SCANCODE: "scan-code",
   VERIFIEDID: "verified-id",
+  HTMLBLOCK: 'html_block',
+
 };
 
 export const FormTextDataTypes = {
@@ -230,5 +232,18 @@ export const FormControlList = [
     required: false,
     category: "media-elements",
     containerId: '',
+  },
+  {
+    id: '',
+    controlName: FormControlNames.HTMLBLOCK,
+    displayText: "HTML Block",
+    description: "Add custom HTML content to your form",
+    labelName: "HTML Block",
+    itemType: FormItemTypes.CONTROL,
+    icon: "fab fa-html5",
+    required: false,
+    category: "text-elements",
+    containerId: '',
+    htmlContent: '<p>Enter your HTML content here</p>',
   },
 ];
