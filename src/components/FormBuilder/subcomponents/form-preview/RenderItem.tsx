@@ -6,6 +6,7 @@ import { LocalizationProvider } from '@mui/x-date-pickers';
 import { AdapterMoment } from '@mui/x-date-pickers/AdapterMoment';
 import { DatePicker } from '@mui/x-date-pickers/DatePicker';
 import { TimePicker } from '@mui/x-date-pickers/TimePicker';
+import DOMPurify from 'dompurify';
 
 const dateFormat = 'yyyy, MMM dd';
 
@@ -179,6 +180,17 @@ const RenderItem: FC<RenderItemProps> = (props)=> {
           <Switch checked={true} />
         </>
       );
+case FormControlNames.HTMLBLOCK:
+  return (
+    <div className="form-item html-block">
+      <div
+        dangerouslySetInnerHTML={{
+          __html: DOMPurify.sanitize((item as any).htmlContent || '<p>Enter your HTML content here</p>')
+        }}
+      />
+    </div>
+  );
+
 
     case FormControlNames.CHECKLIST:
       return (
@@ -192,6 +204,7 @@ const RenderItem: FC<RenderItemProps> = (props)=> {
                 style={{ marginLeft: "0px" }}
               />
             ))}
+
           </FormGroup>
         </>
       );

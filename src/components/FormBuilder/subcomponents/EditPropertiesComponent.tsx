@@ -231,6 +231,23 @@ const EditPropertiesComponent: FC<EditPropertiesComponentProps> = (props)=> {
               </FormControl>
             </div>
           </>: null} */}
+
+{/* HTML Block Editor */}
+{(childUpdatedItem.controlName === FormControlNames.HTMLBLOCK) && (
+  <div className="property-group">
+    <label style={{ fontWeight: 600, marginTop: 10 }}>HTML Content</label>
+    <textarea
+      name="htmlContent"
+      rows={8}
+      value={(childUpdatedItem as any).htmlContent || ""}
+      onChange={handleChange}
+      style={{ width: "100%", fontFamily: "monospace" }}
+      placeholder="Enter your HTML content here..."
+    />
+  </div>
+)}
+
+
                   {childUpdatedItem.controlName ===
                     FormControlNames.INPUTTEXTFIELD ||
                   childUpdatedItem.controlName === FormControlNames.INPUTMULTILINE ||
