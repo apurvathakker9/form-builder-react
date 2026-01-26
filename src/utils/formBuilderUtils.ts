@@ -17,7 +17,7 @@ export const FormControlNames = {
   MULTICHOICES: "multi-choices",
   SCANCODE: "scan-code",
   VERIFIEDID: "verified-id",
-  HTMLBLOCK: 'html_block',
+  HTMLBLOCK: "html-block",
 
 };
 
